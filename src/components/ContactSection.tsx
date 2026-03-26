@@ -1,8 +1,29 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 
 export default function ContactSection() {
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const text = `Merhaba, ben ${formData.name}.%0A%0A📋 Konu: ${formData.subject || "Belirtilmedi"}%0A📧 E-posta: ${formData.email}%0A📞 Telefon: ${formData.phone}%0A%0A💬 Mesaj:%0A${formData.message}`;
+    window.open(`https://wa.me/902128303081?text=${text}`, "_blank");
+  };
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
   return (
     <section id="iletisim" className="relative py-20 md:py-40 mesh-cool overflow-hidden">
       <div className="section-divider mb-32" />
@@ -22,7 +43,7 @@ export default function ContactSection() {
             <span className="w-8 h-[1px] bg-gold/40" />
           </motion.div>
           <motion.h2
-            className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold"
+            className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold glow-gold"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -119,7 +140,7 @@ export default function ContactSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <form className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid sm:grid-cols-2 gap-6">
                 <div>
                   <label className="text-foreground/50 text-xs tracking-wider uppercase block mb-2">
@@ -127,6 +148,10 @@ export default function ContactSection() {
                   </label>
                   <input
                     type="text"
+                    name="name"
+                    required
+                    value={formData.name}
+                    onChange={handleChange}
                     className="w-full bg-transparent border-b border-white/10 pb-3 text-foreground focus:border-gold/50 transition-colors duration-300 outline-none placeholder:text-foreground/25"
                     placeholder="Adınız Soyadınız"
                   />
@@ -137,6 +162,10 @@ export default function ContactSection() {
                   </label>
                   <input
                     type="tel"
+                    name="phone"
+                    required
+                    value={formData.phone}
+                    onChange={handleChange}
                     className="w-full bg-transparent border-b border-white/10 pb-3 text-foreground focus:border-gold/50 transition-colors duration-300 outline-none placeholder:text-foreground/25"
                     placeholder="+90 (5XX) XXX XX XX"
                   />
@@ -149,6 +178,9 @@ export default function ContactSection() {
                 </label>
                 <input
                   type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
                   className="w-full bg-transparent border-b border-white/10 pb-3 text-foreground focus:border-gold/50 transition-colors duration-300 outline-none placeholder:text-foreground/25"
                   placeholder="ornek@email.com"
                 />
@@ -158,15 +190,20 @@ export default function ContactSection() {
                 <label className="text-foreground/50 text-xs tracking-wider uppercase block mb-2">
                   Konu
                 </label>
-                <select className="w-full bg-transparent border-b border-white/10 pb-3 text-foreground focus:border-gold/50 transition-colors duration-300 outline-none appearance-none">
+                <select
+                  name="subject"
+                  value={formData.subject}
+                  onChange={handleChange}
+                  className="w-full bg-transparent border-b border-white/10 pb-3 text-foreground focus:border-gold/50 transition-colors duration-300 outline-none appearance-none"
+                >
                   <option value="" className="bg-charcoal">Hukuk alanı seçiniz</option>
-                  <option value="ceza" className="bg-charcoal">Ceza Hukuku</option>
-                  <option value="aile" className="bg-charcoal">Aile Hukuku</option>
-                  <option value="ticaret" className="bg-charcoal">Ticaret Hukuku</option>
-                  <option value="is" className="bg-charcoal">İş Hukuku</option>
-                  <option value="icra" className="bg-charcoal">İcra & İflas</option>
-                  <option value="kvkk" className="bg-charcoal">KVKK & Bilişim</option>
-                  <option value="diger" className="bg-charcoal">Diğer</option>
+                  <option value="Ceza Hukuku" className="bg-charcoal">Ceza Hukuku</option>
+                  <option value="Aile Hukuku" className="bg-charcoal">Aile Hukuku</option>
+                  <option value="Ticaret Hukuku" className="bg-charcoal">Ticaret Hukuku</option>
+                  <option value="İş Hukuku" className="bg-charcoal">İş Hukuku</option>
+                  <option value="İcra & İflas" className="bg-charcoal">İcra & İflas</option>
+                  <option value="KVKK & Bilişim" className="bg-charcoal">KVKK & Bilişim</option>
+                  <option value="Diğer" className="bg-charcoal">Diğer</option>
                 </select>
               </div>
 
@@ -176,6 +213,10 @@ export default function ContactSection() {
                 </label>
                 <textarea
                   rows={4}
+                  name="message"
+                  required
+                  value={formData.message}
+                  onChange={handleChange}
                   className="w-full bg-transparent border-b border-white/10 pb-3 text-foreground focus:border-gold/50 transition-colors duration-300 outline-none resize-none placeholder:text-foreground/25"
                   placeholder="Hukuki konunuzu kısaca açıklayın..."
                 />
@@ -185,8 +226,11 @@ export default function ContactSection() {
                 type="submit"
                 className="btn-primary w-full mt-4"
               >
-                Mesaj Gönderin
+                WhatsApp ile Gönderin
               </button>
+              <p className="text-foreground/30 text-xs text-center mt-2">
+                Form bilgileriniz WhatsApp üzerinden iletilecektir.
+              </p>
             </form>
           </motion.div>
         </div>

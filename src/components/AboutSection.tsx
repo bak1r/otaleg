@@ -82,7 +82,7 @@ export default function AboutSection() {
           <div>
             <div className="overflow-hidden mb-3">
               <motion.h2
-                className="text-[clamp(2.5rem,5.5vw,4.5rem)] font-serif font-bold leading-[1.1]"
+                className="text-[clamp(2.8rem,5.5vw,5rem)] font-serif font-bold leading-[1.08] glow-gold"
                 initial={{ y: "100%" }}
                 whileInView={{ y: "0%" }}
                 viewport={{ once: true, margin: "-80px" }}
@@ -93,7 +93,7 @@ export default function AboutSection() {
             </div>
             <div className="overflow-hidden mb-8">
               <motion.h2
-                className="text-[clamp(2.5rem,5.5vw,4.5rem)] font-serif font-bold leading-[1.1]"
+                className="text-[clamp(2.8rem,5.5vw,5rem)] font-serif font-bold leading-[1.08] glow-gold"
                 initial={{ y: "100%" }}
                 whileInView={{ y: "0%" }}
                 viewport={{ once: true, margin: "-80px" }}

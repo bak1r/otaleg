@@ -10,12 +10,12 @@ export default function Footer() {
           {/* Brand */}
           <div className="md:col-span-2">
             <div className="flex items-center gap-3 mb-6">
-              <img src="/logo-icon.png" alt="OTA Hukuk" className="w-9 h-11 object-contain" />
+              <img src="/logo-icon.png" alt="OTA Hukuk" className="w-12 h-14 object-contain" />
               <div>
-                <span className="text-foreground font-serif text-xl tracking-[0.2em]">
+                <span className="text-foreground font-serif text-2xl tracking-[0.25em] font-bold">
                   OTA
                 </span>
-                <span className="text-gold/40 text-[8px] tracking-[0.35em] block mt-0.5 uppercase font-sans font-light">
+                <span className="text-gold/70 text-[10px] tracking-[0.35em] block mt-0.5 uppercase font-sans font-semibold">
                   Hukuk Bürosu
                 </span>
               </div>

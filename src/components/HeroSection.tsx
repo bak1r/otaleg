@@ -1,171 +1,168 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
-export default function HeroSection() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
+/* Star particle */
+function Star({ delay, x, y, size, dur }: { delay: number; x: string; y: string; size: number; dur: number }) {
+  return (
+    <motion.div
+      className="absolute rounded-full"
+      style={{ left: x, top: y, width: size, height: size, background: `radial-gradient(circle, rgba(212,175,55,0.8) 0%, transparent 70%)` }}
+      animate={{ opacity: [0, 0.8, 0], scale: [0.3, 1.2, 0.3] }}
+      transition={{ duration: dur, repeat: Infinity, delay, ease: "easeInOut" }}
+    />
+  );
+}
 
+export default function HeroSection() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
   const textY = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
   const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
 
-  // Mouse parallax for floating elements
-  const mouseRef = useRef({ x: 0, y: 0 });
-  useEffect(() => {
-    const handleMouse = (e: MouseEvent) => {
-      mouseRef.current = {
-        x: (e.clientX / window.innerWidth - 0.5) * 2,
-        y: (e.clientY / window.innerHeight - 0.5) * 2,
-      };
-    };
-    window.addEventListener("mousemove", handleMouse);
-    return () => window.removeEventListener("mousemove", handleMouse);
-  }, []);
-
   return (
-    <section ref={sectionRef} className="relative min-h-[110vh] flex items-center justify-center overflow-hidden mesh-hero">
-      {/* Parallax background layers */}
+    <section ref={ref} className="relative min-h-[110vh] flex items-center justify-center overflow-hidden mesh-hero">
+      {/* Aurora animated background */}
+      <div className="absolute inset-0 aurora opacity-60" />
+
+      {/* Parallax dot grid */}
       <motion.div className="absolute inset-0" style={{ y: bgY }}>
-        {/* Grid pattern */}
-        <div className="absolute inset-0 opacity-[0.02]"
+        <div className="absolute inset-0 opacity-[0.04]"
           style={{
-            backgroundImage: "linear-gradient(rgba(201,168,76,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.3) 1px, transparent 1px)",
-            backgroundSize: "100px 100px",
+            backgroundImage: "radial-gradient(circle, rgba(212,175,55,0.5) 1px, transparent 1px)",
+            backgroundSize: "50px 50px",
           }}
         />
       </motion.div>
 
-      {/* Ambient orbs — create depth and atmosphere */}
-      <div className="orb orb-purple orb-animate-1 w-[500px] h-[500px] -top-[5%] -left-[10%] opacity-70" />
-      <div className="orb orb-blue orb-animate-2 w-[400px] h-[400px] top-[30%] -right-[8%] opacity-50" />
-      <div className="orb orb-gold w-[300px] h-[300px] bottom-[10%] left-[30%] opacity-40" />
-      <div className="orb orb-teal w-[350px] h-[350px] top-[60%] left-[5%] opacity-30" />
+      {/* Big visible orbs */}
+      <div className="orb orb-purple orb-animate-1 w-[700px] h-[700px] -top-[15%] -left-[20%]" />
+      <div className="orb orb-blue orb-animate-2 w-[600px] h-[600px] top-[20%] -right-[15%]" />
+      <div className="orb orb-gold orb-animate-2 w-[500px] h-[500px] bottom-[0%] left-[20%]" />
+      <div className="orb orb-teal orb-animate-1 w-[400px] h-[400px] top-[50%] left-[0%]" />
 
-      {/* Floating ornaments */}
-      <motion.div
-        className="absolute top-[15%] right-[10%] w-40 h-40 border border-gold/[0.06] rotate-45"
-        animate={{ rotate: [45, 50, 45], y: [0, -20, 0] }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        className="absolute bottom-[20%] left-[8%] w-24 h-24 border border-gold/[0.05]"
-        animate={{ rotate: [0, 8, 0], y: [0, 15, 0] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-      />
-      <motion.div
-        className="absolute top-[40%] left-[15%] w-2 h-2 bg-gold/10 rounded-full"
-        animate={{ scale: [1, 2, 1], opacity: [0.1, 0.4, 0.1] }}
-        transition={{ duration: 5, repeat: Infinity }}
-      />
-      <motion.div
-        className="absolute top-[25%] right-[25%] w-1 h-1 bg-gold/20 rounded-full"
-        animate={{ scale: [1, 3, 1], opacity: [0.2, 0.5, 0.2] }}
-        transition={{ duration: 4, repeat: Infinity, delay: 1 }}
-      />
-      <motion.div
-        className="absolute bottom-[35%] right-[15%] w-1.5 h-1.5 bg-gold/15 rounded-full"
-        animate={{ scale: [1, 2.5, 1], opacity: [0.15, 0.4, 0.15] }}
-        transition={{ duration: 6, repeat: Infinity, delay: 2 }}
-      />
+      {/* Floating stars */}
+      <Star delay={0} x="12%" y="18%" size={4} dur={5} />
+      <Star delay={1.2} x="82%" y="12%" size={3} dur={6} />
+      <Star delay={0.6} x="22%" y="72%" size={3} dur={5.5} />
+      <Star delay={2} x="72%" y="58%" size={3} dur={6.5} />
+      <Star delay={2.8} x="48%" y="25%" size={4} dur={5} />
+      <Star delay={0.8} x="92%" y="42%" size={3} dur={7} />
+      <Star delay={1.6} x="8%" y="55%" size={3} dur={5.5} />
+      <Star delay={3.2} x="58%" y="82%" size={3} dur={6} />
+      <Star delay={0.3} x="38%" y="8%" size={4} dur={5} />
+      <Star delay={2.4} x="88%" y="78%" size={3} dur={6.5} />
+      <Star delay={1} x="65%" y="35%" size={2} dur={4.5} />
+      <Star delay={3.5} x="18%" y="40%" size={2} dur={5} />
 
-      {/* Vertical gold accent lines */}
+      {/* Gold accent lines */}
       <motion.div
         className="absolute left-[5%] top-0 w-px h-full"
-        style={{ background: "linear-gradient(180deg, transparent, rgba(201,168,76,0.08) 30%, rgba(201,168,76,0.08) 70%, transparent)" }}
+        style={{ background: "linear-gradient(180deg, transparent, rgba(212,175,55,0.12) 30%, rgba(212,175,55,0.12) 70%, transparent)" }}
         initial={{ scaleY: 0 }}
         animate={{ scaleY: 1 }}
         transition={{ duration: 2, delay: 4.5, ease: [0.76, 0, 0.24, 1] }}
       />
       <motion.div
         className="absolute right-[5%] top-0 w-px h-full"
-        style={{ background: "linear-gradient(180deg, transparent, rgba(201,168,76,0.08) 30%, rgba(201,168,76,0.08) 70%, transparent)" }}
+        style={{ background: "linear-gradient(180deg, transparent, rgba(212,175,55,0.12) 30%, rgba(212,175,55,0.12) 70%, transparent)" }}
         initial={{ scaleY: 0 }}
         animate={{ scaleY: 1 }}
         transition={{ duration: 2, delay: 4.7, ease: [0.76, 0, 0.24, 1] }}
       />
 
-      {/* LAMP GLOW EFFECT */}
+      {/* Dramatic lamp glow */}
       <motion.div
-        className="absolute top-[20%] left-1/2 -translate-x-1/2"
+        className="absolute top-[15%] left-1/2 -translate-x-1/2"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 2, delay: 4.5 }}
+        transition={{ duration: 2.5, delay: 4.5 }}
       >
-        {/* Cone of light */}
         <div className="relative">
-          <div className="w-px h-16 bg-gradient-to-b from-gold/60 to-transparent mx-auto" />
-          <div className="w-[400px] md:w-[600px] h-[200px] mx-auto -mt-1"
+          <div className="w-px h-24 bg-gradient-to-b from-gold/60 via-gold/30 to-transparent mx-auto" />
+          <div className="w-[600px] md:w-[900px] h-[300px] mx-auto -mt-2"
             style={{
-              background: "conic-gradient(from 0deg at 50% 0%, transparent 30%, rgba(201,168,76,0.06) 45%, rgba(201,168,76,0.1) 50%, rgba(201,168,76,0.06) 55%, transparent 70%)",
-              filter: "blur(20px)",
+              background: "conic-gradient(from 0deg at 50% 0%, transparent 25%, rgba(212,175,55,0.10) 40%, rgba(212,175,55,0.18) 50%, rgba(212,175,55,0.10) 60%, transparent 75%)",
+              filter: "blur(30px)",
             }}
           />
         </div>
       </motion.div>
 
-      {/* Main content with scroll parallax */}
-      <motion.div className="relative z-10 text-center px-6 max-w-6xl mx-auto" style={{ y: textY, opacity }}>
-        {/* Overline */}
+      {/* Content */}
+      <motion.div className="relative z-10 text-center px-6 max-w-6xl mx-auto pt-28 md:pt-16" style={{ y: textY, opacity }}>
+        {/* Overline with animated reveal */}
         <motion.div
-          className="flex items-center justify-center gap-5 mb-10"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 4.8 }}
+          className="flex items-center justify-center gap-5 mb-12"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 4.8 }}
         >
-          <motion.span
-            className="w-12 h-px bg-gold/30"
+          <motion.div
+            className="h-px bg-gradient-to-r from-transparent via-gold/50 to-gold/30 w-20"
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
-            transition={{ duration: 0.6, delay: 5, ease: "easeOut" }}
+            transition={{ duration: 1, delay: 5.2, ease: "easeOut" }}
             style={{ transformOrigin: "right" }}
           />
-          <span className="text-gold/40 text-[11px] tracking-[0.5em] uppercase font-light">
-            2016&apos;dan Beri Güvenilir Hukuki Danışmanlık
-          </span>
           <motion.span
-            className="w-12 h-px bg-gold/30"
+            className="text-gold/70 text-[11px] md:text-xs tracking-[0.5em] uppercase font-semibold"
+            initial={{ letterSpacing: "0.8em", opacity: 0 }}
+            animate={{ letterSpacing: "0.5em", opacity: 1 }}
+            transition={{ duration: 1.2, delay: 5 }}
+          >
+            2016&apos;dan Beri Güvenilir Hukuki Danışmanlık
+          </motion.span>
+          <motion.div
+            className="h-px bg-gradient-to-l from-transparent via-gold/50 to-gold/30 w-20"
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
-            transition={{ duration: 0.6, delay: 5, ease: "easeOut" }}
+            transition={{ duration: 1, delay: 5.2, ease: "easeOut" }}
             style={{ transformOrigin: "left" }}
           />
         </motion.div>
 
-        {/* Headline line 1 */}
+        {/* Headline line 1 — dramatic entrance */}
         <div className="overflow-hidden mb-2">
           <motion.h1
-            className="text-[clamp(3rem,8vw,8rem)] font-serif font-bold leading-[1.05] tracking-[-0.02em]"
-            initial={{ y: "120%" }}
-            animate={{ y: "0%" }}
-            transition={{ duration: 1.2, delay: 5, ease: [0.76, 0, 0.24, 1] }}
+            className="text-[clamp(3.5rem,9vw,9rem)] font-serif font-bold leading-[1.02] tracking-[-0.02em] glow-gold"
+            initial={{ y: "130%", rotateX: 40 }}
+            animate={{ y: "0%", rotateX: 0 }}
+            transition={{ duration: 1.4, delay: 5, ease: [0.76, 0, 0.24, 1] }}
           >
             Adaletin <span className="gold-text italic font-normal">Gücü</span>
           </motion.h1>
         </div>
 
         {/* Headline line 2 */}
-        <div className="overflow-hidden mb-10">
+        <div className="overflow-hidden mb-12">
           <motion.h1
-            className="text-[clamp(3rem,8vw,8rem)] font-serif font-bold leading-[1.05] tracking-[-0.02em]"
-            initial={{ y: "120%" }}
-            animate={{ y: "0%" }}
-            transition={{ duration: 1.2, delay: 5.15, ease: [0.76, 0, 0.24, 1] }}
+            className="text-[clamp(3.5rem,9vw,9rem)] font-serif font-bold leading-[1.02] tracking-[-0.02em] glow-gold"
+            initial={{ y: "130%", rotateX: 40 }}
+            animate={{ y: "0%", rotateX: 0 }}
+            transition={{ duration: 1.4, delay: 5.2, ease: [0.76, 0, 0.24, 1] }}
           >
             Yanınızda
           </motion.h1>
         </div>
 
+        {/* Gold separator line */}
+        <motion.div
+          className="w-24 h-px mx-auto mb-10"
+          style={{ background: "linear-gradient(90deg, transparent, #D4AF37, transparent)" }}
+          initial={{ scaleX: 0, opacity: 0 }}
+          animate={{ scaleX: 1, opacity: 1 }}
+          transition={{ duration: 1, delay: 5.6 }}
+        />
+
         {/* Subtitle */}
         <motion.p
-          className="text-foreground/70 text-base md:text-lg max-w-xl mx-auto leading-[1.8] mb-14"
-          initial={{ opacity: 0, y: 25 }}
+          className="text-foreground/80 text-base md:text-lg max-w-xl mx-auto leading-[1.9] mb-16"
+          initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 5.5 }}
+          transition={{ duration: 1, delay: 5.7 }}
         >
           Evrensel adalet ilkeleri merkezinde, stratejik ve çözüm odaklı hukuki
           danışmanlık. İstanbul Etiler&apos;de uzman kadromuzla hizmetinizdeyiz.
@@ -173,10 +170,10 @@ export default function HeroSection() {
 
         {/* CTA buttons */}
         <motion.div
-          className="flex flex-col sm:flex-row items-center justify-center gap-5"
-          initial={{ opacity: 0, y: 25 }}
+          className="flex flex-col sm:flex-row items-center justify-center gap-6"
+          initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 5.7 }}
+          transition={{ duration: 1, delay: 5.9 }}
         >
           <a href="#iletisim" className="btn-primary">
             Danışmanlık
@@ -187,23 +184,19 @@ export default function HeroSection() {
         </motion.div>
       </motion.div>
 
-      {/* Scroll indicator */}
+      {/* Minimal scroll line */}
       <motion.div
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 6 }}
+        transition={{ delay: 7 }}
       >
-        <span className="text-[10px] text-gold/30 tracking-[0.4em] uppercase">Kaydır</span>
         <motion.div
-          className="w-5 h-8 border border-gold/20 rounded-full flex justify-center pt-1.5"
-        >
-          <motion.div
-            className="w-1 h-1.5 bg-gold/50 rounded-full"
-            animate={{ y: [0, 8, 0], opacity: [0.5, 1, 0.5] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </motion.div>
+          className="w-px h-12 bg-gradient-to-b from-gold/40 to-transparent"
+          animate={{ scaleY: [0.3, 1, 0.3], opacity: [0.2, 0.5, 0.2] }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+          style={{ transformOrigin: "top" }}
+        />
       </motion.div>
     </section>
   );

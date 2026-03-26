@@ -172,7 +172,7 @@ export default function ServicesSection() {
 
           <div className="overflow-hidden">
             <motion.h2
-              className="text-[clamp(2.5rem,5vw,4.5rem)] font-serif font-bold leading-[1.1]"
+              className="text-[clamp(2.8rem,5.5vw,5rem)] font-serif font-bold leading-[1.08] glow-gold"
               initial={{ y: "100%" }}
               animate={headerInView ? { y: "0%" } : {}}
               transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}

@@ -28,6 +28,20 @@ export const metadata: Metadata = {
     siteName: "OTA Legal",
     locale: "tr_TR",
     type: "website",
+    images: [
+      {
+        url: "https://otalegal.com/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "OTA Hukuk Bürosu",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "OTA Hukuk Bürosu | İstanbul",
+    description: "Evrensel adalet ilkeleri merkezinde, güvenilir ve çözüm odaklı hukuki hizmet.",
+    images: ["https://otalegal.com/og-image.png"],
   },
 };
 

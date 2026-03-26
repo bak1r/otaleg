@@ -79,8 +79,8 @@ export default function Navbar() {
             <a href="#" className="flex items-center gap-3.5 group">
               <img src="/logo-icon.png" alt="OTA" className="w-9 h-11 object-contain group-hover:drop-shadow-[0_0_12px_rgba(201,168,76,0.3)] transition-all duration-500" />
               <div className="flex flex-col leading-none">
-                <span className="text-foreground font-serif text-[18px] sm:text-[20px] tracking-[0.2em] font-semibold">OTA</span>
-                <span className="text-gold/60 text-[8px] sm:text-[9px] tracking-[0.3em] uppercase font-sans font-medium mt-0.5">Hukuk Bürosu</span>
+                <span className="text-foreground font-serif text-[22px] sm:text-[26px] tracking-[0.25em] font-bold">OTA</span>
+                <span className="text-gold/80 text-[9px] sm:text-[10px] tracking-[0.35em] uppercase font-sans font-semibold mt-0.5">Hukuk Bürosu</span>
               </div>
             </a>
 
