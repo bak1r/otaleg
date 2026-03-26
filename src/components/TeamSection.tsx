@@ -46,6 +46,41 @@ const teamMembers = [
     specialties: ["Ticaret Hukuku", "Enerji Hukuku"],
     color: "from-amber-500/10 via-transparent to-transparent",
   },
+  {
+    name: "Av. Ömer Faruk SAĞLAM",
+    title: "Avukat",
+    subtitle: "",
+    specialties: [],
+    color: "from-emerald-500/10 via-transparent to-transparent",
+  },
+  {
+    name: "Av. Fevzi KÖSEOĞLU",
+    title: "Avukat",
+    subtitle: "",
+    specialties: [],
+    color: "from-rose-500/10 via-transparent to-transparent",
+  },
+  {
+    name: "Stj. Av. Bedirhan Arjin AYDIN",
+    title: "Stajyer Avukat",
+    subtitle: "",
+    specialties: [],
+    color: "from-cyan-500/10 via-transparent to-transparent",
+  },
+  {
+    name: "Serdar Azat TAY",
+    title: "Katip / İşlemci",
+    subtitle: "",
+    specialties: [],
+    color: "from-slate-400/10 via-transparent to-transparent",
+  },
+  {
+    name: "Hatice Yeşim GÜRBÜZ",
+    title: "Sekreter",
+    subtitle: "",
+    specialties: [],
+    color: "from-pink-400/10 via-transparent to-transparent",
+  },
 ];
 
 function ScaleIcon({ className }: { className?: string }) {

@@ -7,11 +7,11 @@ export default function CustomCursor() {
   const ringRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Skip on mobile
     if (window.matchMedia("(max-width: 768px)").matches) return;
 
     let mouseX = 0, mouseY = 0;
     let ringX = 0, ringY = 0;
+    let rafId: number;
 
     const handleMouseMove = (e: MouseEvent) => {
       mouseX = e.clientX;
@@ -32,25 +32,25 @@ export default function CustomCursor() {
       ringRef.current?.classList.remove("hovering");
     };
 
-    // Smooth ring follow
     const animate = () => {
       ringX += (mouseX - ringX) * 0.12;
       ringY += (mouseY - ringY) * 0.12;
       if (ringRef.current) {
         ringRef.current.style.transform = `translate(${ringX - 20}px, ${ringY - 20}px)`;
       }
-      requestAnimationFrame(animate);
+      rafId = requestAnimationFrame(animate);
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
-    document.addEventListener("mouseover", handleMouseOver);
-    document.addEventListener("mouseout", handleMouseOut);
-    requestAnimationFrame(animate);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    document.addEventListener("mouseover", handleMouseOver, { passive: true });
+    document.addEventListener("mouseout", handleMouseOut, { passive: true });
+    rafId = requestAnimationFrame(animate);
 
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
       document.removeEventListener("mouseover", handleMouseOver);
       document.removeEventListener("mouseout", handleMouseOut);
+      cancelAnimationFrame(rafId);
     };
   }, []);
 

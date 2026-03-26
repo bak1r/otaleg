@@ -1,0 +1,18 @@
+RewriteEngine On
+
+# Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Redirect old WordPress pages to homepage
+RewriteRule ^hakkimizda/?$ /#hakkimizda [R=301,L,NE]
+RewriteRule ^calisma-alanlarimiz/?$ /#hizmetler [R=301,L,NE]
+RewriteRule ^ekibimiz/?$ /#ekip [R=301,L,NE]
+RewriteRule ^iletisim/?$ /#iletisim [R=301,L,NE]
+RewriteRule ^avukatlar/?$ /#ekip [R=301,L,NE]
+RewriteRule ^hizmetlerimiz/?$ /#hizmetler [R=301,L,NE]
+RewriteRule ^wp-admin/?$ / [R=301,L]
+RewriteRule ^wp-login\.php$ / [R=301,L]
+
+# Custom 404
+ErrorDocument 404 /404.html

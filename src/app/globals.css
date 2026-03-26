@@ -22,6 +22,26 @@ body {
   overflow-x: hidden;
 }
 
+/* ═══════════ GPU ACCELERATION ═══════════ */
+.orb, .aurora, .spotlight-card, .section-divider {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+section {
+  contain: layout style paint;
+}
+
+/* ═══════════ REDUCED MOTION ═══════════ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
 /* ═══════════ VIGNETTE ═══════════ */
 body::before {
   content: "";
@@ -30,6 +50,7 @@ body::before {
   background: radial-gradient(ellipse 90% 80% at 50% 50%, transparent 50%, rgba(0,0,0,0.15) 100%);
   pointer-events: none;
   z-index: 9998;
+  transform: translateZ(0);
 }
 
 /* ═══════════ NOISE GRAIN ═══════════ */
@@ -40,6 +61,7 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.012'/%3E%3C/svg%3E");
   pointer-events: none;
   z-index: 9999;
+  transform: translateZ(0);
 }
 
 /* ═══════════ GOLD SHIMMER TEXT ═══════════ */
@@ -117,9 +139,8 @@ body::after {
 .orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(60px);
+  filter: blur(80px);
   pointer-events: none;
-  will-change: transform;
 }
 
 .orb-purple { background: radial-gradient(circle, rgba(99, 50, 200, 0.35) 0%, transparent 70%); }
@@ -152,9 +173,7 @@ body::after {
 /* ═══════════ GLASS CARD — VISIBLE ═══════════ */
 .glass-card {
   position: relative;
-  background: linear-gradient(145deg, rgba(35, 40, 70, 0.40) 0%, rgba(18, 20, 40, 0.25) 100%);
-  backdrop-filter: blur(20px) saturate(1.4);
-  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  background: linear-gradient(145deg, rgba(28, 32, 58, 0.85) 0%, rgba(16, 18, 35, 0.90) 100%);
   border: 1px solid rgba(255, 255, 255, 0.10);
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
@@ -265,7 +284,6 @@ body::after {
   text-transform: uppercase;
   border: 1.5px solid rgba(212, 175, 55, 0.35);
   border-radius: 60px;
-  backdrop-filter: blur(12px);
   transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -358,7 +376,7 @@ body::after {
   .orb-animate-2 { animation: orbFloat2 22s ease-in-out infinite; }
 
   .glass-card {
-    background: linear-gradient(145deg, rgba(35, 40, 70, 0.45) 0%, rgba(18, 20, 40, 0.30) 100%);
+    background: linear-gradient(145deg, rgba(28, 32, 58, 0.90) 0%, rgba(16, 18, 35, 0.95) 100%);
     border-color: rgba(255, 255, 255, 0.12);
     box-shadow: 0 6px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }

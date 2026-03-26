@@ -14,15 +14,17 @@ function Counter({ value, suffix, active }: { value: number; suffix: string; act
   const [count, setCount] = useState(0);
   useEffect(() => {
     if (!active) return;
-    let start = 0;
     const dur = 2000;
-    const inc = value / (dur / 16);
-    const t = setInterval(() => {
-      start += inc;
-      if (start >= value) { setCount(value); clearInterval(t); }
-      else setCount(Math.floor(start));
-    }, 16);
-    return () => clearInterval(t);
+    let startTime: number;
+    let rafId: number;
+    const step = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / dur, 1);
+      setCount(Math.floor(progress * value));
+      if (progress < 1) rafId = requestAnimationFrame(step);
+    };
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
   }, [active, value]);
   return <>{count.toLocaleString("tr-TR")}{suffix}</>;
 }

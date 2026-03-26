@@ -52,6 +52,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="tr" className={`${inter.variable} ${cormorant.variable}`}>
+      <head>
+        <link rel="icon" href="/icon.png" type="image/png" />
+        <link rel="apple-touch-icon" href="/icon.png" />
+      </head>
       <body className="min-h-screen bg-background text-foreground antialiased font-sans">
         {children}
       </body>

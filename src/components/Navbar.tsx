@@ -22,14 +22,22 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState("");
 
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      setScrolled(window.scrollY > 80);
-      const sections = ["iletisim", "ekip", "hizmetler", "hakkimizda"];
-      for (const id of sections) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= 150) { setActiveSection(id); break; }
-      }
-      if (window.scrollY < 400) setActiveSection("");
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 80);
+        const sections = ["iletisim", "ekip", "hizmetler", "hakkimizda"];
+        let found = "";
+        for (const id of sections) {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= 150) { found = id; break; }
+        }
+        if (window.scrollY < 400) found = "";
+        setActiveSection(found);
+        ticking = false;
+      });
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -41,7 +49,7 @@ export default function Navbar() {
         className="fixed top-0 left-0 right-0 z-[1000]"
         initial={{ y: -120, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 1, delay: 4, ease: [0.76, 0, 0.24, 1] }}
+        transition={{ duration: 0.8, delay: 2.2, ease: [0.76, 0, 0.24, 1] }}
       >
         {/* ═══ TOP BAR ═══ */}
         <div className={`bg-[#0d0e18] border-b border-gold/10 transition-all duration-500 overflow-hidden ${scrolled ? "h-0 border-b-0" : "h-10"}`}>
@@ -71,8 +79,8 @@ export default function Navbar() {
         {/* ═══ MAIN NAV — BOLD & VISIBLE ═══ */}
         <div className={`transition-all duration-500 ${
           scrolled
-            ? "bg-[#0b0c16]/95 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.6)] border-b border-gold/10"
-            : "bg-[#0d0e18]/80 backdrop-blur-lg border-b border-gold/[0.06]"
+            ? "bg-[#0b0c16] shadow-[0_4px_30px_rgba(0,0,0,0.6)] border-b border-gold/10"
+            : "bg-[#0d0e18] border-b border-gold/[0.06]"
         }`}>
           <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between h-[72px]">
             {/* Logo — BOLD */}
@@ -117,7 +125,7 @@ export default function Navbar() {
       {/* ═══ MOBILE MENU ═══ */}
       <AnimatePresence>
         {menuOpen && (
-          <motion.div className="fixed inset-0 z-[999] bg-[#08090d]/98 backdrop-blur-3xl flex items-center justify-center"
+          <motion.div className="fixed inset-0 z-[999] bg-[#08090d] flex items-center justify-center"
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}>
             <nav className="flex flex-col items-center gap-6">
               {navLinks.map((link, i) => (
