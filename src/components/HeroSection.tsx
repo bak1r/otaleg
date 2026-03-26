@@ -28,20 +28,23 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative min-h-[110vh] flex items-center justify-center overflow-hidden section-dark">
+    <section ref={sectionRef} className="relative min-h-[110vh] flex items-center justify-center overflow-hidden mesh-hero">
       {/* Parallax background layers */}
       <motion.div className="absolute inset-0" style={{ y: bgY }}>
-        {/* Radial gold glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gold/[0.025] rounded-full blur-[150px]" />
-
         {/* Grid pattern */}
-        <div className="absolute inset-0 opacity-[0.025]"
+        <div className="absolute inset-0 opacity-[0.02]"
           style={{
-            backgroundImage: "linear-gradient(rgba(201,168,76,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.4) 1px, transparent 1px)",
+            backgroundImage: "linear-gradient(rgba(201,168,76,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(201,168,76,0.3) 1px, transparent 1px)",
             backgroundSize: "100px 100px",
           }}
         />
       </motion.div>
+
+      {/* Ambient orbs — create depth and atmosphere */}
+      <div className="orb orb-purple orb-animate-1 w-[500px] h-[500px] -top-[5%] -left-[10%] opacity-70" />
+      <div className="orb orb-blue orb-animate-2 w-[400px] h-[400px] top-[30%] -right-[8%] opacity-50" />
+      <div className="orb orb-gold w-[300px] h-[300px] bottom-[10%] left-[30%] opacity-40" />
+      <div className="orb orb-teal w-[350px] h-[350px] top-[60%] left-[5%] opacity-30" />
 
       {/* Floating ornaments */}
       <motion.div

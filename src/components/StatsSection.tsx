@@ -43,7 +43,7 @@ export default function StatsSection() {
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section ref={ref} className="relative py-24 md:py-32">
+    <section ref={ref} className="relative py-24 md:py-32 mesh-deep overflow-hidden">
       <div className="section-divider mb-24" />
 
       {/* Dark gold accent background */}

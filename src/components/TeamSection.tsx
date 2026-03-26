@@ -59,7 +59,7 @@ export default function TeamSection() {
   const headerInView = useInView(headerRef, { once: true, margin: "-100px" });
 
   return (
-    <section id="ekip" className="relative py-20 md:py-44 section-accent">
+    <section id="ekip" className="relative py-20 md:py-44 mesh-deep overflow-hidden">
       <div className="section-divider" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 pt-16 md:pt-32">

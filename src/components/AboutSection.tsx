@@ -33,7 +33,7 @@ export default function AboutSection() {
   const parallaxY = useTransform(scrollYProgress, [0, 1], [60, -60]);
 
   return (
-    <section id="hakkimizda" ref={sectionRef} className="relative py-20 md:py-44 section-accent">
+    <section id="hakkimizda" ref={sectionRef} className="relative py-20 md:py-44 mesh-warm overflow-hidden">
       <div className="section-divider" />
 
       {/* Decorative background number */}

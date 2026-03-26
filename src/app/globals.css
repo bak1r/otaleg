@@ -15,9 +15,7 @@
 }
 
 /* ═══════════ SMOOTH SCROLL ═══════════ */
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   background: var(--color-background);
@@ -25,12 +23,26 @@ body {
   overflow-x: hidden;
 }
 
-/* ═══════════ NOISE GRAIN OVERLAY ═══════════ */
+/* ═══════════ VIGNETTE — Instant Depth ═══════════ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 60% at 50% 50%,
+    transparent 30%,
+    rgba(0, 0, 0, 0.35) 100%
+  );
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* ═══════════ NOISE GRAIN ═══════════ */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
   pointer-events: none;
   z-index: 9999;
 }
@@ -50,61 +62,130 @@ body::after {
   50% { background-position: 200% center; }
 }
 
-/* ═══════════ SECTION BACKGROUNDS (DEPTH!) ═══════════ */
+/* ═══════════════════════════════════════════
+   MESH GRADIENT BACKGROUNDS — The Magic Layer
+   Purple, Navy, Teal hints create atmosphere
+   ═══════════════════════════════════════════ */
 
-/* Deep gradient base for sections */
-.section-dark {
+.mesh-hero {
   background:
-    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(15, 20, 40, 0.6) 0%, transparent 60%),
-    linear-gradient(180deg, #08090d 0%, #0c0d14 50%, #08090d 100%);
+    radial-gradient(ellipse 80% 50% at 20% 20%, rgba(76, 29, 149, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 60% at 80% 10%, rgba(30, 58, 138, 0.10) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 70% at 60% 80%, rgba(201, 168, 76, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse 70% 50% at 10% 70%, rgba(15, 82, 87, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 100% 100% at 50% 50%, #0a0b12 0%, #08090d 100%);
 }
 
-.section-accent {
+.mesh-warm {
   background:
-    radial-gradient(ellipse 60% 40% at 30% 50%, rgba(201, 168, 76, 0.03) 0%, transparent 60%),
-    radial-gradient(ellipse 50% 50% at 80% 20%, rgba(20, 25, 50, 0.5) 0%, transparent 60%),
-    linear-gradient(180deg, #0a0b12 0%, #0d0e18 50%, #0a0b12 100%);
+    radial-gradient(ellipse 60% 40% at 75% 15%, rgba(88, 28, 135, 0.07) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 50% at 20% 60%, rgba(30, 64, 100, 0.09) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 90%, rgba(201, 168, 76, 0.03) 0%, transparent 40%),
+    linear-gradient(180deg, #09090f 0%, #0b0c15 50%, #09090f 100%);
 }
 
-.section-deep {
+.mesh-cool {
   background:
-    radial-gradient(ellipse 70% 50% at 70% 50%, rgba(201, 168, 76, 0.02) 0%, transparent 50%),
-    radial-gradient(ellipse 80% 60% at 20% 80%, rgba(15, 18, 35, 0.6) 0%, transparent 50%),
+    radial-gradient(ellipse 70% 60% at 30% 20%, rgba(20, 50, 100, 0.10) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 50% at 80% 70%, rgba(76, 29, 149, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 30% at 60% 40%, rgba(15, 82, 87, 0.05) 0%, transparent 40%),
+    linear-gradient(180deg, #08090d 0%, #0a0c14 50%, #08090d 100%);
+}
+
+.mesh-deep {
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 30%, rgba(30, 27, 75, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 40% at 20% 70%, rgba(201, 168, 76, 0.03) 0%, transparent 40%),
+    radial-gradient(ellipse 80% 60% at 50% 50%, rgba(15, 18, 35, 0.15) 0%, transparent 50%),
     linear-gradient(180deg, #090a10 0%, #0b0c15 50%, #090a10 100%);
 }
 
-/* ═══════════ GLASS CARD ═══════════ */
+/* ═══════════ BREATHING BACKGROUND ═══════════ */
+@keyframes ambientShift {
+  0%, 100% { background-position: 0% 0%, 100% 100%, 50% 50%; }
+  33% { background-position: 100% 0%, 0% 100%, 30% 70%; }
+  66% { background-position: 50% 100%, 50% 0%, 70% 30%; }
+}
+
+.ambient-bg {
+  background:
+    radial-gradient(ellipse 50% 50% at 20% 20%, rgba(76, 29, 149, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 50% at 80% 80%, rgba(30, 58, 138, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(15, 82, 87, 0.04) 0%, transparent 50%);
+  background-size: 200% 200%, 200% 200%, 150% 150%;
+  animation: ambientShift 30s ease-in-out infinite;
+}
+
+/* ═══════════ AMBIENT ORBS ═══════════ */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.orb-purple { background: radial-gradient(circle, rgba(76, 29, 149, 0.15) 0%, transparent 70%); }
+.orb-blue { background: radial-gradient(circle, rgba(30, 58, 138, 0.12) 0%, transparent 70%); }
+.orb-teal { background: radial-gradient(circle, rgba(15, 82, 87, 0.10) 0%, transparent 70%); }
+.orb-gold { background: radial-gradient(circle, rgba(201, 168, 76, 0.06) 0%, transparent 70%); }
+
+@keyframes orbFloat1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -40px) scale(1.05); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+@keyframes orbFloat2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-40px, 30px) scale(0.95); }
+  66% { transform: translate(25px, -15px) scale(1.05); }
+}
+.orb-animate-1 { animation: orbFloat1 20s ease-in-out infinite; }
+.orb-animate-2 { animation: orbFloat2 25s ease-in-out infinite; }
+
+/* ═══════════ SECTION DIVIDER ═══════════ */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(201,168,76,0.06) 20%, rgba(201,168,76,0.2) 50%, rgba(201,168,76,0.06) 80%, transparent 100%);
+  box-shadow: 0 0 20px 5px rgba(201, 168, 76, 0.03);
+}
+
+/* ═══════════ GLASS CARD v2 ═══════════ */
 .glass-card {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.03) 0%,
-    rgba(255, 255, 255, 0.01) 100%
-  );
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+  background: linear-gradient(135deg, rgba(30, 35, 60, 0.22) 0%, rgba(15, 18, 35, 0.12) 100%);
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
   border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.04);
   transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
+/* Light reflection strip at top */
+.glass-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.07) 30%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.07) 70%, transparent);
+  z-index: 1;
+  border-radius: inherit;
+}
+
 .glass-card:hover {
-  background: linear-gradient(
-    135deg,
-    rgba(201, 168, 76, 0.04) 0%,
-    rgba(255, 255, 255, 0.02) 100%
-  );
-  border-color: rgba(201, 168, 76, 0.12);
-  box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.3),
-    0 0 60px rgba(201, 168, 76, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  transform: translateY(-3px);
+  background: linear-gradient(135deg, rgba(201, 168, 76, 0.05) 0%, rgba(30, 35, 60, 0.18) 100%);
+  border-color: rgba(201, 168, 76, 0.15);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.35), 0 0 60px rgba(201, 168, 76, 0.04), inset 0 1px 0 rgba(255,255,255,0.06);
+  transform: translateY(-4px);
 }
 
 /* ═══════════ SPOTLIGHT CARD ═══════════ */
 .spotlight-card {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(145deg, rgba(20, 22, 35, 0.6), rgba(12, 13, 20, 0.8));
+  background: linear-gradient(145deg, rgba(25, 28, 50, 0.4), rgba(12, 14, 25, 0.6));
   border: 1px solid rgba(255, 255, 255, 0.04);
   border-radius: 16px;
   transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
@@ -114,13 +195,20 @@ body::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    500px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
-    rgba(201, 168, 76, 0.06),
-    transparent 40%
-  );
+  background: radial-gradient(500px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), rgba(201, 168, 76, 0.06), transparent 40%);
   opacity: 0;
   transition: opacity 0.5s;
+}
+
+/* Light reflection */
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06) 30%, rgba(255,255,255,0.09) 50%, rgba(255,255,255,0.06) 70%, transparent);
 }
 
 .spotlight-card:hover {
@@ -129,15 +217,7 @@ body::after {
   box-shadow: 0 20px 60px -10px rgba(0, 0, 0, 0.5), 0 0 40px rgba(201, 168, 76, 0.03);
 }
 
-.spotlight-card:hover::before {
-  opacity: 1;
-}
-
-/* ═══════════ DIVIDER ═══════════ */
-.section-divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(201,168,76,0.06) 20%, rgba(201,168,76,0.2) 50%, rgba(201,168,76,0.06) 80%, transparent 100%);
-}
+.spotlight-card:hover::before { opacity: 1; }
 
 /* ═══════════ PREMIUM BUTTONS ═══════════ */
 .btn-primary {
@@ -228,12 +308,7 @@ body::after {
 ::-webkit-scrollbar-thumb { background: rgba(201, 168, 76, 0.2); border-radius: 2px; }
 ::-webkit-scrollbar-thumb:hover { background: rgba(201, 168, 76, 0.4); }
 
-/* ═══════════ GLOW ═══════════ */
-.gold-glow {
-  box-shadow: 0 0 20px rgba(201,168,76,0.1), 0 0 60px rgba(201,168,76,0.05);
-}
-
-/* ═══════════ WHATSAPP PULSE ═══════════ */
+/* ═══════════ WHATSAPP ═══════════ */
 @keyframes waPulse {
   0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
   70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
@@ -247,3 +322,16 @@ body::after {
   100% { transform: translateX(-50%); }
 }
 .animate-marquee { animation: marquee 40s linear infinite; }
+
+/* ═══════════ MOBILE PREMIUM ═══════════ */
+@media (max-width: 768px) {
+  .orb { filter: blur(60px); opacity: 0.5; }
+  .orb-animate-1, .orb-animate-2 { animation: none; }
+
+  .glass-card {
+    background: linear-gradient(135deg, rgba(30, 35, 60, 0.30) 0%, rgba(15, 18, 35, 0.18) 100%);
+    border-color: rgba(255, 255, 255, 0.07);
+  }
+
+  .gold-text { filter: brightness(1.1); }
+}

@@ -41,7 +41,7 @@ export default function TestimonialsSection() {
   }, [next]);
 
   return (
-    <section className="relative py-20 md:py-40 overflow-hidden section-deep">
+    <section className="relative py-20 md:py-40 overflow-hidden mesh-warm">
       <div className="section-divider" />
 
       {/* Background decoration */}

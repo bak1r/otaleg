@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 export default function ContactSection() {
   return (
-    <section id="iletisim" className="relative py-20 md:py-40 section-accent">
+    <section id="iletisim" className="relative py-20 md:py-40 mesh-cool overflow-hidden">
       <div className="section-divider mb-32" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12">
