@@ -10,32 +10,21 @@ const stats = [
   { value: 17, suffix: "", label: "Hukuk Alanı" },
 ];
 
-function AnimatedCounter({ value, suffix, inView }: { value: number; suffix: string; inView: boolean }) {
+function Counter({ value, suffix, active }: { value: number; suffix: string; active: boolean }) {
   const [count, setCount] = useState(0);
-
   useEffect(() => {
-    if (!inView) return;
+    if (!active) return;
     let start = 0;
-    const duration = 2000;
-    const increment = value / (duration / 16);
-    const timer = setInterval(() => {
-      start += increment;
-      if (start >= value) {
-        setCount(value);
-        clearInterval(timer);
-      } else {
-        setCount(Math.floor(start));
-      }
+    const dur = 2000;
+    const inc = value / (dur / 16);
+    const t = setInterval(() => {
+      start += inc;
+      if (start >= value) { setCount(value); clearInterval(t); }
+      else setCount(Math.floor(start));
     }, 16);
-    return () => clearInterval(timer);
-  }, [inView, value]);
-
-  return (
-    <span className="gold-text">
-      {count.toLocaleString("tr-TR")}
-      {suffix}
-    </span>
-  );
+    return () => clearInterval(t);
+  }, [active, value]);
+  return <>{count.toLocaleString("tr-TR")}{suffix}</>;
 }
 
 export default function StatsSection() {
@@ -43,11 +32,13 @@ export default function StatsSection() {
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section ref={ref} className="relative py-24 md:py-32 mesh-deep overflow-hidden">
-      <div className="section-divider mb-24" />
+    <section ref={ref} className="relative py-20 md:py-28 mesh-deep overflow-hidden">
+      {/* Gold accent borders */}
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/20 to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/20 to-transparent" />
 
-      {/* Dark gold accent background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-gold/[0.02] to-transparent" />
+      {/* Ambient glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-gold/[0.03] rounded-full blur-[100px]" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
@@ -58,15 +49,15 @@ export default function StatsSection() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.15 }}
+              transition={{ duration: 0.6, delay: i * 0.1 }}
             >
-              <div className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-3">
-                <AnimatedCounter value={stat.value} suffix={stat.suffix} inView={inView} />
+              <div className="text-5xl md:text-6xl lg:text-7xl font-serif font-bold gold-text mb-3 leading-none">
+                <Counter value={stat.value} suffix={stat.suffix} active={inView} />
               </div>
-              <div className="text-muted text-sm tracking-wider uppercase">
+              <div className="text-foreground/50 text-xs md:text-sm tracking-[0.15em] uppercase font-medium">
                 {stat.label}
               </div>
-              <div className="w-8 h-[1px] bg-gold/20 mx-auto mt-4" />
+              <div className="w-8 h-px bg-gold/20 mx-auto mt-4" />
             </motion.div>
           ))}
         </div>

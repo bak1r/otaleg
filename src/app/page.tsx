@@ -5,6 +5,7 @@ import IntroAnimation from "@/components/IntroAnimation";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
+import CTABanner from "@/components/CTABanner";
 import ServicesSection from "@/components/ServicesSection";
 import TeamSection from "@/components/TeamSection";
 import StatsSection from "@/components/StatsSection";
@@ -23,6 +24,7 @@ export default function Home() {
       <main>
         <HeroSection />
         <AboutSection />
+        <CTABanner />
         <ServicesSection />
         <TeamSection />
         <StatsSection />
