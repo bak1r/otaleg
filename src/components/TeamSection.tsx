@@ -59,7 +59,7 @@ export default function TeamSection() {
   const headerInView = useInView(headerRef, { once: true, margin: "-100px" });
 
   return (
-    <section id="ekip" className="relative py-20 md:py-44">
+    <section id="ekip" className="relative py-20 md:py-44 section-accent">
       <div className="section-divider" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 pt-16 md:pt-32">
@@ -106,7 +106,7 @@ export default function TeamSection() {
           {teamMembers.map((member, i) => (
             <motion.div
               key={member.name}
-              className="spotlight-card group p-8 md:p-10 relative"
+              className="glass-card group p-8 md:p-10 rounded-2xl relative"
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

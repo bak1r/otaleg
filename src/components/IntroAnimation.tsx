@@ -31,7 +31,7 @@ export default function IntroAnimation() {
         <motion.div
           ref={containerRef}
           className="fixed inset-0 z-[10000] flex items-center justify-center"
-          style={{ background: "#050505" }}
+          style={{ background: "#08090d" }}
         >
           {/* Ambient gold particles */}
           {[...Array(30)].map((_, i) => (
@@ -187,13 +187,13 @@ export default function IntroAnimation() {
           {phase === "reveal" && (
             <>
               <motion.div
-                className="absolute inset-0 bg-[#050505] z-[20]"
+                className="absolute inset-0 bg-[#08090d] z-[20]"
                 style={{ clipPath: "inset(0 50% 0 0)" }}
                 animate={{ x: "-100%" }}
                 transition={{ duration: 1.2, ease: [0.76, 0, 0.24, 1] }}
               />
               <motion.div
-                className="absolute inset-0 bg-[#050505] z-[20]"
+                className="absolute inset-0 bg-[#08090d] z-[20]"
                 style={{ clipPath: "inset(0 0 0 50%)" }}
                 animate={{ x: "100%" }}
                 transition={{ duration: 1.2, ease: [0.76, 0, 0.24, 1] }}

@@ -33,7 +33,7 @@ export default function AboutSection() {
   const parallaxY = useTransform(scrollYProgress, [0, 1], [60, -60]);
 
   return (
-    <section id="hakkimizda" ref={sectionRef} className="relative py-20 md:py-44">
+    <section id="hakkimizda" ref={sectionRef} className="relative py-20 md:py-44 section-accent">
       <div className="section-divider" />
 
       {/* Decorative background number */}
@@ -142,7 +142,7 @@ export default function AboutSection() {
           {values.map((value, i) => (
             <motion.div
               key={value.number}
-              className="spotlight-card group p-8 md:p-10"
+              className="glass-card group p-8 md:p-10 rounded-2xl"
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

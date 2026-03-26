@@ -28,7 +28,7 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative min-h-[110vh] flex items-center justify-center overflow-hidden">
+    <section ref={sectionRef} className="relative min-h-[110vh] flex items-center justify-center overflow-hidden section-dark">
       {/* Parallax background layers */}
       <motion.div className="absolute inset-0" style={{ y: bgY }}>
         {/* Radial gold glow */}

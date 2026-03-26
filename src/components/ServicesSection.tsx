@@ -151,7 +151,7 @@ export default function ServicesSection() {
   const headerInView = useInView(headerRef, { once: true, margin: "-100px" });
 
   return (
-    <section id="hizmetler" className="relative py-20 md:py-44">
+    <section id="hizmetler" className="relative py-20 md:py-44 section-deep">
       <div className="section-divider" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 pt-16 md:pt-32">

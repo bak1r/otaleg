@@ -46,7 +46,7 @@ export default function Navbar() {
         transition={{ duration: 1, delay: 4.5, ease: [0.76, 0, 0.24, 1] }}
       >
         {/* ═══ TOP MICRO BAR ═══ */}
-        <div className={`bg-charcoal/90 backdrop-blur-sm border-b border-gold/[0.08] transition-all duration-500 overflow-hidden ${scrolled ? "h-0 border-b-0" : "h-10"}`}>
+        <div className={`bg-[#0c0d15]/90 backdrop-blur-md border-b border-gold/[0.06] transition-all duration-500 overflow-hidden ${scrolled ? "h-0 border-b-0" : "h-10"}`}>
           <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between h-10">
             {/* Social icons */}
             <div className="flex items-center gap-0.5">
@@ -79,8 +79,8 @@ export default function Navbar() {
         {/* ═══ MAIN NAV ═══ */}
         <div className={`transition-all duration-500 ${
           scrolled
-            ? "bg-[#080808]/95 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.5)] border-b border-gold/[0.06]"
-            : "bg-[#0a0a0a]/70 backdrop-blur-md border-b border-gold/[0.04]"
+            ? "bg-[#0a0b14]/95 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.5)] border-b border-gold/[0.08]"
+            : "bg-[#0c0d18]/60 backdrop-blur-md border-b border-white/[0.03]"
         }`}>
           <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between h-[68px]">
             {/* Logo */}
