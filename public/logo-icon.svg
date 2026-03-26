@@ -1,0 +1,55 @@
+<svg viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B8943F"/>
+      <stop offset="40%" stop-color="#D4AF37"/>
+      <stop offset="70%" stop-color="#C9A84C"/>
+      <stop offset="100%" stop-color="#B8943F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer ornate shield shape (pointed bottom, curved top sides like the OTA logo) -->
+  <path d="
+    M100 8
+    C100 8 65 8 45 35
+    C25 62 18 95 20 120
+    C22 150 35 178 55 200
+    C70 216 85 228 100 236
+    C115 228 130 216 145 200
+    C165 178 178 150 180 120
+    C182 95 175 62 155 35
+    C135 8 100 8 100 8Z
+  " stroke="url(#gold)" stroke-width="8" fill="none" stroke-linejoin="round"/>
+
+  <!-- Inner diamond shape -->
+  <path d="
+    M100 40
+    L140 120
+    L100 200
+    L60 120
+    Z
+  " stroke="url(#gold)" stroke-width="4" fill="none" stroke-linejoin="round"/>
+
+  <!-- Central vertical pillar -->
+  <line x1="100" y1="55" x2="100" y2="190" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Top decorative point / crown -->
+  <path d="M85 52 L100 32 L115 52" stroke="url(#gold)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Scale crossbar -->
+  <line x1="65" y1="95" x2="135" y2="95" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Left scale bowl -->
+  <path d="M65 95 C65 95 55 115 65 120 C70 122 78 120 80 115 C82 110 80 95 80 95" stroke="url(#gold)" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- Right scale bowl -->
+  <path d="M120 95 C120 95 118 110 120 115 C122 120 130 122 135 120 C145 115 135 95 135 95" stroke="url(#gold)" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- Base platform -->
+  <path d="M80 185 L120 185" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M75 192 L125 192" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Small decorative dots -->
+  <circle cx="100" cy="75" r="3" fill="url(#gold)"/>
+  <circle cx="100" cy="150" r="3" fill="url(#gold)"/>
+</svg>

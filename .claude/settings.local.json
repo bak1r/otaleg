@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Claude_Preview__preview_start",
+      "Bash(npm run:*)",
+      "Bash(grep -iE \"\\\\.\\(png|jpg|jpeg|svg|webp\\)$\")",
+      "Bash(cp /Users/kahpe/Desktop/ota-legal-logo.png /Users/kahpe/Desktop/OTALEGAL/public/logo-icon.png)",
+      "Bash(cp /Users/kahpe/Desktop/OTA_Legal_cropped.png /Users/kahpe/Desktop/OTALEGAL/public/logo-full.png)",
+      "Bash(cp /Users/kahpe/Desktop/ota-legal-logo-250x300.png /Users/kahpe/Desktop/OTALEGAL/public/logo-icon-hq.png)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
+    ]
+  }
+}
