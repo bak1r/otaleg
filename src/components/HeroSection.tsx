@@ -162,7 +162,7 @@ export default function HeroSection() {
 
         {/* Subtitle */}
         <motion.p
-          className="text-foreground/60 text-base md:text-lg max-w-xl mx-auto leading-[1.8] mb-14 font-light"
+          className="text-foreground/70 text-base md:text-lg max-w-xl mx-auto leading-[1.8] mb-14"
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 5.5 }}

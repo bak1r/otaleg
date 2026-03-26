@@ -9,50 +9,53 @@ const teamMembers = [
     title: "Kurucu Ortak",
     subtitle: "Kıdemli Avukat",
     specialties: ["Ticaret Hukuku", "Şirketler Hukuku", "Ceza Hukuku"],
-    initial: "AT",
-    accent: "from-gold/20 to-gold/5",
+    color: "from-gold/20 via-gold/5 to-transparent",
   },
   {
     name: "Av. Gamze OYKUN",
     title: "Kıdemli Avukat",
     subtitle: "",
     specialties: ["Aile Hukuku", "İş Hukuku"],
-    initial: "GO",
-    accent: "from-gold/15 to-transparent",
+    color: "from-purple-500/10 via-transparent to-transparent",
   },
   {
     name: "Av. Hazal ALTAY",
     title: "Kıdemli Avukat",
     subtitle: "EN / FR",
     specialties: ["KVKK", "Bilişim Hukuku", "Fikri Mülkiyet"],
-    initial: "HA",
-    accent: "from-gold/15 to-transparent",
+    color: "from-blue-500/10 via-transparent to-transparent",
   },
   {
     name: "Av. Hasan YÜREKLİ",
     title: "Kıdemli Avukat",
     subtitle: "",
     specialties: ["İcra & İflas", "Bankacılık Hukuku"],
-    initial: "HY",
-    accent: "from-gold/15 to-transparent",
+    color: "from-teal-500/10 via-transparent to-transparent",
   },
   {
     name: "Av. Murat KOLSUZ",
     title: "Kıdemli Avukat",
     subtitle: "",
     specialties: ["Ceza Hukuku", "İdare Hukuku"],
-    initial: "MK",
-    accent: "from-gold/15 to-transparent",
+    color: "from-indigo-500/10 via-transparent to-transparent",
   },
   {
     name: "Av. Eren DEMİRCİOĞLU",
     title: "Kıdemli Avukat",
     subtitle: "",
     specialties: ["Ticaret Hukuku", "Enerji Hukuku"],
-    initial: "ED",
-    accent: "from-gold/15 to-transparent",
+    color: "from-amber-500/10 via-transparent to-transparent",
   },
 ];
+
+function ScaleIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className}>
+      <path d="M12 3v18M5 8l7-5 7 5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M3 8l2 8h0a3 3 0 0 0 6 0h0l-2-8M15 8l-2 8h0a3 3 0 0 0 6 0h0l2-8" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 export default function TeamSection() {
   const headerRef = useRef(null);
@@ -62,7 +65,11 @@ export default function TeamSection() {
     <section id="ekip" className="relative py-20 md:py-44 mesh-deep overflow-hidden">
       <div className="section-divider" />
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 pt-16 md:pt-32">
+      {/* Ambient orbs */}
+      <div className="orb orb-purple orb-animate-2 w-[400px] h-[400px] top-[20%] -right-[10%] opacity-40" />
+      <div className="orb orb-blue w-[300px] h-[300px] bottom-[10%] left-[5%] opacity-30" />
+
+      <div className="max-w-7xl mx-auto px-6 md:px-12 pt-16 md:pt-32 relative z-10">
         {/* Header */}
         <div ref={headerRef} className="grid md:grid-cols-2 gap-12 mb-20 md:mb-28">
           <div>
@@ -102,65 +109,59 @@ export default function TeamSection() {
         </div>
 
         {/* Team grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
           {teamMembers.map((member, i) => (
             <motion.div
               key={member.name}
-              className="glass-card group p-8 md:p-10 rounded-2xl relative"
+              className="glass-card group rounded-2xl relative overflow-hidden"
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: i * 0.08, ease: [0.23, 1, 0.32, 1] }}
-              onMouseMove={(e) => {
-                const rect = e.currentTarget.getBoundingClientRect();
-                e.currentTarget.style.setProperty("--spotlight-x", `${e.clientX - rect.left}px`);
-                e.currentTarget.style.setProperty("--spotlight-y", `${e.clientY - rect.top}px`);
-              }}
             >
-              {/* Background initial watermark */}
-              <span className="absolute -top-6 -right-2 text-[140px] font-serif font-bold text-white/[0.015] group-hover:text-gold/[0.03] transition-colors duration-1000 leading-none select-none pointer-events-none">
-                {member.initial}
-              </span>
+              {/* Top gradient accent bar — each card unique color */}
+              <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${member.color} opacity-60`} />
 
-              {/* Avatar circle */}
-              <div className="relative w-16 h-16 mb-8">
-                <div className={`w-full h-full rounded-full bg-gradient-to-br ${member.accent} flex items-center justify-center border border-gold/10 group-hover:border-gold/30 transition-all duration-700`}>
-                  <span className="text-gold/70 font-serif text-lg font-bold group-hover:text-gold transition-colors duration-500">
-                    {member.initial}
-                  </span>
+              <div className="p-8 md:p-9">
+                {/* Icon + badge row */}
+                <div className="flex items-start justify-between mb-6">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-gold/10 to-transparent border border-gold/10 flex items-center justify-center group-hover:border-gold/25 group-hover:from-gold/15 transition-all duration-500">
+                    <ScaleIcon className="w-5 h-5 text-gold/50 group-hover:text-gold/80 transition-colors duration-500" />
+                  </div>
+                  {i === 0 && (
+                    <span className="text-[10px] tracking-wider uppercase text-gold/50 bg-gold/[0.06] px-3 py-1 rounded-full border border-gold/10">
+                      Kurucu
+                    </span>
+                  )}
                 </div>
-                {/* Glow ring on hover */}
-                <div className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700"
-                  style={{ boxShadow: "0 0 20px rgba(201,168,76,0.1)" }}
-                />
-              </div>
 
-              {/* Name */}
-              <h3 className="text-lg font-semibold mb-1 group-hover:text-gold transition-colors duration-500">
-                {member.name}
-              </h3>
+                {/* Name */}
+                <h3 className="text-[17px] font-semibold mb-1.5 group-hover:text-gold transition-colors duration-500">
+                  {member.name}
+                </h3>
 
-              {/* Title */}
-              <div className="flex items-center gap-2 mb-6">
-                <p className="text-gold/40 text-sm">{member.title}</p>
-                {member.subtitle && (
-                  <>
-                    <span className="w-1 h-1 bg-gold/20 rounded-full" />
-                    <span className="text-gold/30 text-xs tracking-wider">{member.subtitle}</span>
-                  </>
-                )}
-              </div>
+                {/* Title */}
+                <div className="flex items-center gap-2 mb-5">
+                  <p className="text-gold/40 text-sm">{member.title}</p>
+                  {member.subtitle && (
+                    <>
+                      <span className="w-1 h-1 bg-gold/20 rounded-full" />
+                      <span className="text-gold/30 text-xs tracking-wider">{member.subtitle}</span>
+                    </>
+                  )}
+                </div>
 
-              {/* Specialties */}
-              <div className="flex flex-wrap gap-2">
-                {member.specialties.map((s) => (
-                  <span
-                    key={s}
-                    className="text-[11px] text-foreground/40 px-3 py-1.5 border border-white/[0.04] group-hover:border-gold/10 group-hover:text-muted/70 transition-all duration-500"
-                  >
-                    {s}
-                  </span>
-                ))}
+                {/* Specialties */}
+                <div className="flex flex-wrap gap-2">
+                  {member.specialties.map((s) => (
+                    <span
+                      key={s}
+                      className="text-[11px] text-foreground/45 px-3 py-1.5 bg-white/[0.02] border border-white/[0.04] rounded-lg group-hover:border-gold/10 group-hover:text-foreground/60 transition-all duration-500"
+                    >
+                      {s}
+                    </span>
+                  ))}
+                </div>
               </div>
 
               {/* Bottom accent line */}

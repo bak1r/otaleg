@@ -135,16 +135,20 @@ export default function IntroAnimation() {
                 style={{ transformOrigin: "left" }} />
             </motion.div>
 
-            {/* Progress bar */}
-            <div className="w-32 h-px bg-white/5 mt-8 overflow-hidden rounded-full relative z-10">
+            {/* Pulsing ring instead of loading bar */}
+            <motion.div
+              className="w-10 h-10 mt-8 rounded-full border border-gold/20 relative z-10 flex items-center justify-center"
+              initial={{ opacity: 0, scale: 0 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 2.5 }}
+            >
               <motion.div
-                className="h-full rounded-full"
-                style={{ background: "linear-gradient(90deg, #B8943F, #E8D5A3, #C9A84C)" }}
-                initial={{ width: "0%" }}
-                animate={{ width: "100%" }}
-                transition={{ duration: 2.8, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
+                className="w-full h-full rounded-full border border-gold/40 absolute"
+                animate={{ scale: [1, 1.8, 1.8], opacity: [0.4, 0, 0] }}
+                transition={{ duration: 1.5, repeat: Infinity, delay: 2.6 }}
               />
-            </div>
+              <div className="w-2 h-2 bg-gold/60 rounded-full" />
+            </motion.div>
           </div>
 
           {/* Curtain reveal */}
